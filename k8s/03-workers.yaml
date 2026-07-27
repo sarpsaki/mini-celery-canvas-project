@@ -1,0 +1,104 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker-a
+  namespace: mini-celery
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker-a
+  template:
+    metadata:
+      labels:
+        app: worker-a
+    spec:
+      containers:
+        - name: worker-a
+          image: mini-celery/worker-a:v7
+          imagePullPolicy: Never
+          command:
+            - celery
+            - -A
+            - worker_a.tasks
+            - worker
+            - -Q
+            - queue_a
+            - --loglevel=info
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "500m"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker-b
+  namespace: mini-celery
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker-b
+  template:
+    metadata:
+      labels:
+        app: worker-b
+    spec:
+      containers:
+        - name: worker-b
+          image: mini-celery/worker-b:v7
+          imagePullPolicy: Never
+          command:
+            - celery
+            - -A
+            - worker_b.tasks
+            - worker
+            - -Q
+            - queue_b
+            - --loglevel=info
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "500m"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker-c
+  namespace: mini-celery
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker-c
+  template:
+    metadata:
+      labels:
+        app: worker-c
+    spec:
+      containers:
+        - name: worker-c
+          image: mini-celery/worker-c:v7
+          imagePullPolicy: Never
+          command:
+            - celery
+            - -A
+            - worker_c.tasks
+            - worker
+            - -Q
+            - queue_c
+            - --loglevel=info
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "500m"

@@ -1,0 +1,37 @@
+version: "3.8"
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfiles/api.Dockerfile
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+
+  worker_a:
+    build:
+      context: .
+      dockerfile: Dockerfiles/worker_a.Dockerfile
+    depends_on:
+      - redis
+
+  worker_b:
+    build:
+      context: .
+      dockerfile: Dockerfiles/worker_b.Dockerfile
+    depends_on:
+      - redis
+
+  worker_c:
+    build:
+      context: .
+      dockerfile: Dockerfiles/worker_c.Dockerfile
+    depends_on:
+      - redis
